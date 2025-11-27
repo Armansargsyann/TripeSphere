@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@keyframes borderGlow {
+  0% { box-shadow: 0 0 50px rgba(0,200,255,0.25); }
+  50% { box-shadow: 0 0 80px rgba(100,150,255,0.45); }
+  100% { box-shadow: 0 0 50px rgba(0,200,255,0.25); }
+}
+
+.animate-borderGlow {
+  animation: borderGlow 6s ease-in-out infinite;
+}
+
+@keyframes planeMove {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(20px) translateY(5px); }
+  100% { transform: translateX(0px); }
+}
+
+.animate-planeMove {
+  animation: planeMove 3.5s ease-in-out infinite;
+}

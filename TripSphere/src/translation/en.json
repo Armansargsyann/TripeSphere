@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Home",
+    "countries": "Countries",
+    "map": "Map",
+    "account": "Account",
+    "language": "Language",
+    "signup": "Sign Up",
+    "signin": "Sign In"
+  },
+
+  "footer": {
+    "desc": "Discover new destinations, explore countries and travel smarter with TripSphere.",
+    "navigation": "Navigation",
+    "support": "Support",
+    "help": "Help Center",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "cookies": "Cookies",
+    "language": "Languages"
+  },
+
+  "body": {
+    "badge": "Smart Travel · TripSphere",
+    "title1": "Welcome to TripSphere",
+    "title2": "Your smart companion in travel",
+    "description": "Discover new countries, cities and destinations on one platform — an interactive map, top destinations, users and an admin system.",
+    "searchLabel": "Where are we going?",
+    "searchPlaceholder": "Example: Paris, Yerevan, Tokyo...",
+    "showMap": "Show Map",
+    "findTop": "Find Top Destinations",
+    "popularTitle": "Popular Destinations",
+    "popularSubtitle": "Top 20 countries based on TripSphere data",
+    "liveData": "Live Data",
+    "mapTitle": "Interactive Map",
+    "mapSubtitle": "View countries on the world map and explore new destinations."
+  },
+
+  "about": {
+    "title": "About TripSphere",
+    "subtitle": "TripSphere is a modern travel platform designed to help explorers discover new destinations, explore countries on interactive maps, and manage travel more intelligently.",
+    "mission": {
+      "title": "Our Mission",
+      "text": "We aim to make travel planning simple, enjoyable and inspiring."
+    },
+    "why": {
+      "title": "Why TripSphere?",
+      "items": [
+        "• Interactive world map with insights",
+        "• Modern and fast UI experience",
+        "• User accounts and favorites",
+        "• Admin tools for managing data",
+        "• Built for travelers and explorers"
+      ]
+    },
+    "vision": {
+      "title": "Our Vision",
+      "text": "We believe travel expands minds, connects cultures and creates unforgettable memories."
+    }
+  },
+
+ 
+  "dashboard": {
+    "welcomeTitle": "Welcome back,",
+    "subtitle": "Ready to continue your journey?",
+    "stats": {
+      "countries": "Countries explored",
+      "cities": "Cities visited",
+      "favorites": "Favorites saved"
+    },
+    "recommendedTitle": "Recommended for you",
+    "seeAll": "See all →",
+    "cta": "Continue Exploring 🌍"
+  }
+}
