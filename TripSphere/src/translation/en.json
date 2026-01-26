@@ -6,7 +6,13 @@
     "account": "Account",
     "language": "Language",
     "signup": "Sign Up",
-    "signin": "Sign In"
+    "signin": "Sign In",
+    "about": "About Us",
+    "trips": "Trips",
+    "createTrip": "Create Trip",
+    "community": "Community",
+    "settings": "Settings",
+    "logout": "Log out"
   },
 
   "footer": {
@@ -35,6 +41,17 @@
     "liveData": "Live Data",
     "mapTitle": "Interactive Map",
     "mapSubtitle": "View countries on the world map and explore new destinations."
+  },
+  "mapPage": {
+    "explore": "Explore",
+    "title": "TripSphere Atlas",
+    "subtitle": "Discover countries and cities with rich details.",
+    "country": "Country",
+    "city": "City",
+    "noDescription": "No description available.",
+    "noImages": "No images available.",
+    "viewTrips": "View Trips",
+    "createTrip": "Create Trip"
   },
 
   "about": {

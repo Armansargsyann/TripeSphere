@@ -4,11 +4,11 @@ import { useEffect } from "react";
 interface SuccsesProps {
   visible: boolean;
   message?: string;
-  duration?: number; // ms before auto-hide (0 = never)
+  duration?: number;
   onClose?: () => void;
 }
 
-// Default export a simple, accessible success banner/toast
+
 export default function Succses({
   visible,
   message = "Operation completed successfully",

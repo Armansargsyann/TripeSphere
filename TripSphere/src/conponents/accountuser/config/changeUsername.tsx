@@ -8,7 +8,7 @@ import type { UpdateUsername } from "../../../types/user";
 
 export default function ChangeUsername() {
   const dispatch = useAppDispatch();
-  const { loading, error, successMessage } = useAppSelector((s) => s.user);
+  const { loading, error, successMessage } = useAppSelector((s) => s.userS);
 
   useEffect(() => {
     if (successMessage) {

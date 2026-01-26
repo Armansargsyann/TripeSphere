@@ -5,6 +5,7 @@ import { useAppDispatch } from "../../app/hooks";
 import { registerUser, verifyEmailforSignup } from "../../features/User/UserAPI";
 import type { RegisterData } from "../../types/signin";
 import { useState } from "react";
+import getImageSrc from "../../utils/getImageSrc";
 
 export const Signup = () => {
   const dispatch = useAppDispatch();
@@ -38,7 +39,7 @@ export const Signup = () => {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950">
       <div className="absolute inset-0">
         <img
-          src="/signupfon.jpg"
+          src={getImageSrc(undefined, "/signupfon.jpg")}
           alt="Background"
           className="w-full h-full object-cover opacity-40"
         />

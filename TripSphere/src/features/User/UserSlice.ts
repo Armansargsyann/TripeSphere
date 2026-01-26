@@ -8,26 +8,46 @@ import {
   updateUsername,
   searchUsers,
   verifyEmailforSignup,
+  forgotPassword,
+  resetPassword,
 } from "./UserAPI";
-import type { UserState } from "../../types/signup";
+
 import type { IUser } from "../../types/user";
 import type { SignIn } from "../../types/signin";
 
+interface UserState {
+  user: IUser | null;        
+  auth: SignIn | null;       
+  token: string | null;      
+  usersFound: IUser[];       
+
+  message: string | null;    
+  successMessage: string | null;
+
+  loading: boolean;
+  error: string | null;
+}
+
 const initialState: UserState = {
   user: null,
+  auth: null,
   token: null,
+  usersFound: [],
+
+  message: null,
+  successMessage: null,
+
   loading: false,
   error: null,
-  successMessage: null,
-  searchResults: []
 };
 
 const userSlice = createSlice({
-  name: "user",
+  name: "userSlice",
   initialState,
   reducers: {
     logout: (state) => {
       state.user = null;
+      state.auth = null;
       state.token = null;
       localStorage.removeItem("Authorization");
     },
@@ -38,23 +58,28 @@ const userSlice = createSlice({
       state.successMessage = null;
     },
   },
+
   extraReducers: (builder) => {
-  
+    
     builder.addCase(loginUser.pending, (state) => {
       state.loading = true;
       state.error = null;
     });
+
     builder.addCase(
       loginUser.fulfilled,
       (state, action: PayloadAction<SignIn>) => {
         state.loading = false;
-        state.token = action.payload.token || null;
-        state.user = {
-          username: action.payload.username,
-        } as IUser;
-        localStorage.setItem("Authorization", action.payload.token || "");
+
+        state.auth = action.payload;
+        state.token = action.payload.token;
+
+        localStorage.setItem("Authorization", action.payload.token);
+
+        
       }
     );
+
     builder.addCase(loginUser.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload as string;
@@ -65,103 +90,122 @@ const userSlice = createSlice({
       state.error = null;
       state.successMessage = null;
     });
-    builder.addCase(
-      registerUser.fulfilled,
-      (state, action: PayloadAction<string>) => {
-        state.loading = false;
-        state.successMessage = action.payload;
-      }
-    );
+
+    builder.addCase(registerUser.fulfilled, (state, action) => {
+      state.loading = false;
+      state.successMessage = action.payload;
+    });
+
     builder.addCase(registerUser.rejected, (state, action) => {
       state.loading = false;
       state.error = action.payload as string;
     });
 
-    builder.addCase(adminKeyCheck.pending, (state) => {
-      state.loading = true;
-      state.error = null;
-      state.successMessage = null;
-    });
-    builder.addCase(
-      adminKeyCheck.fulfilled,
-      (state, action: PayloadAction<string>) => {
-        state.loading = false;
-        state.successMessage = "Admin key verified!";
-        localStorage.setItem("tokenforgotpassword", action.payload);
-      }
-    );
-    builder.addCase(adminKeyCheck.rejected, (state, action) => {
+   
+    builder.addCase(adminKeyCheck.fulfilled, (state, action) => {
       state.loading = false;
-      state.error = action.error.message || "Admin key verification failed.";
+      state.successMessage = "Admin key verified!";
+      localStorage.setItem("tokenforgotpassword", action.payload);
     });
 
+    builder.addCase(adminKeyCheck.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.error.message || "Admin key check failed";
+    });
+
+   
     builder.addCase(getUser.pending, (state) => {
       state.loading = true;
       state.error = null;
     });
-    builder.addCase(
-      getUser.fulfilled,
-      (state, action: PayloadAction<IUser>) => {
-        state.loading = false;
-        state.user = action.payload;
-      }
-    );
+
+    builder.addCase(getUser.fulfilled, (state, action) => {
+      state.loading = false;
+      state.user = action.payload;
+    });
+
     builder.addCase(getUser.rejected, (state, action) => {
       state.loading = false;
-      state.error = action.error.message || "Failed to fetch user data.";
+      state.error = action.error.message || "Failed to load user";
     });
-    builder.addCase(updatePassword.pending, (state) => {
-      state.loading = true;
-    });
-    builder.addCase(updatePassword.fulfilled, (state) => {
+
+      builder.addCase(updatePassword.fulfilled, (state) => {
       state.loading = false;
-      state.successMessage = "Password updated successfully!";
+      state.successMessage = "Password updated!";
     });
+
     builder.addCase(updatePassword.rejected, (state, action) => {
       state.loading = false;
-      state.error = (action.payload as string) || "Failed to update password.";
+      state.error = action.error.message || "Failed to update password";
     });
+
     
-    builder.addCase(updateUsername.pending, (state) => {
-      state.loading = true;
-    });
     builder.addCase(updateUsername.fulfilled, (state) => {
       state.loading = false;
-      state.successMessage = "Username updated successfully!";
+      state.successMessage = "Username updated!";
     });
+
     builder.addCase(updateUsername.rejected, (state, action) => {
       state.loading = false;
-      state.error = (action.payload as string) || "Failed to update Username.";
-      
+      state.error = action.error.message || "Failed to update username";
     });
 
+   
     builder.addCase(searchUsers.pending, (state) => {
-  state.loading = true;
-  state.error = null;
-  state.searchResults = [];
-});
+      state.loading = true;
+      state.error = null;
+      state.usersFound = [];
+    });
 
-builder.addCase(searchUsers.fulfilled, (state, action) => {
-  state.loading = false;
-  state.searchResults = action.payload;
-});
+    builder.addCase(searchUsers.fulfilled, (state, action) => {
+      state.loading = false;
+      state.usersFound = action.payload;
+    });
 
-builder.addCase(searchUsers.rejected, (state, action) => {
-  state.loading = false;
-  state.error = action.payload as string;
-});
+    builder.addCase(searchUsers.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.payload as string;
+    });
 
-builder.addCase(verifyEmailforSignup.fulfilled,(state, action) => {
-  state.loading = false;
-  state.token = action.payload
  
-})
-builder.addCase(verifyEmailforSignup.rejected, (state, action) => {
+    builder.addCase(verifyEmailforSignup.fulfilled, (state, action) => {
+      state.loading = false;
+      state.token = action.payload;
+      state.successMessage = "Email verified!";
+    });
 
-  state.loading = false;
-  state.error = action.error.message
-})
+    builder.addCase(verifyEmailforSignup.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.error.message || "Email verification failed";
+    });
 
+    builder.addCase(forgotPassword.pending, (state) => {
+      state.loading = true;
+      state.error = null;
+      state.successMessage = null;
+    });
+    builder.addCase(forgotPassword.fulfilled, (state, action) => {
+      state.loading = false;
+      state.successMessage = action.payload;
+    });
+    builder.addCase(forgotPassword.rejected, (state, action) => {
+      state.loading = false;
+      state.error = (action.payload as string) || "Failed to send reset link";
+    });
+
+    builder.addCase(resetPassword.pending, (state) => {
+      state.loading = true;
+      state.error = null;
+      state.successMessage = null;
+    });
+    builder.addCase(resetPassword.fulfilled, (state, action) => {
+      state.loading = false;
+      state.successMessage = action.payload;
+    });
+    builder.addCase(resetPassword.rejected, (state, action) => {
+      state.loading = false;
+      state.error = (action.payload as string) || "Failed to reset password";
+    });
   },
 });
 

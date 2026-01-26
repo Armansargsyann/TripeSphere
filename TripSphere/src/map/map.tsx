@@ -38,15 +38,8 @@ export default function Map() {
   ];
 
   return (
-    <div
-      className="
-        max-w-4xl mx-auto p-6
-        rounded-[40px] border border-white/10
-        bg-gradient-to-br from-slate-900/80 to-slate-800/60
-        backdrop-blur-xl shadow-[0_40px_100px_rgba(0,0,0,0.65)]
-      "
-    >
-      {/* Title */}
+    <>
+     
       <h2
         className="
           text-center text-3xl md:text-4xl font-bold mb-6
@@ -58,10 +51,10 @@ export default function Map() {
         Հանգստյան վայրեր Հայաստանում
       </h2>
 
-      {/* Map */}
+      
       <div className="relative group rounded-3xl overflow-hidden shadow-2xl">
 
-        {/* Hover glow */}
+        
         <div
           className="
             absolute inset-0 rounded-3xl opacity-0 
@@ -102,6 +95,7 @@ export default function Map() {
           ))}
         </MapContainer>
       </div>
-    </div>
+      </>
+    
   );
 }

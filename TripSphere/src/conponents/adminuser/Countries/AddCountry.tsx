@@ -1,12 +1,15 @@
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type { IdataforpostCountry, ImagePreview } from "../../types/countries&citys";
-import React, { useState, useEffect } from "react";
-import { useAppDispatch } from "../../app/hooks";
-import { postCountry } from "../../features/User/Adminconfig/AdminconfigApi";
+
+import  { useState, useEffect } from "react";
 import { GlobeAltIcon, PencilSquareIcon, ArrowUpTrayIcon } from "@heroicons/react/24/solid";
-import Succses from "../../config/sucsses";
+import type { IdataforpostCountry, ImagePreview } from "../../../types/countries&citys";
+import { postCountry } from "../../../features/Adminconfig/AdminconfigApi";
+import { useAppDispatch } from "../../../app/hooks";
+import Succses from "../../../config/sucsses";
+import getImageSrc from "../../../utils/getImageSrc";
+
 
 export default function AddCountry() {
   const { t } = useTranslation();
@@ -103,7 +106,7 @@ export default function AddCountry() {
                   {imagePreviews.map((preview) => (
                     <img
                       key={preview.id}
-                      src={preview.url}
+                      src={getImageSrc(preview.url, "/jpg1.jpg")}
                       alt={`Preview ${preview.id + 1}`}
                       className="w-20 h-20 object-cover rounded-md border border-gray-600 shadow-md"
                     />

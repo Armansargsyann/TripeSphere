@@ -8,7 +8,7 @@ import { clearUserSuccess } from "../../../features/User/UserSlice";
 
 export default function ChangePassword() {
   const dispatch = useAppDispatch();
-  const { loading, error, successMessage } = useAppSelector((s) => s.user);
+  const { loading, error, successMessage } = useAppSelector((s) => s.userS);
 
 useEffect(() => {
   if (successMessage) {
@@ -50,7 +50,7 @@ useEffect(() => {
         </p>
       )}
 
-      {/* ERROR */}
+      
       {error && (
         <p className="text-red-400 bg-red-700/20 p-2 rounded-lg text-sm">
           {error}

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import type { IpropsForCountryCard } from "../types/countries&citys";
+import getImageSrc from "../utils/getImageSrc";
 
 export default function CountryCard({ name, images, startIndex }: IpropsForCountryCard) {
   const [index, setIndex] = useState(startIndex ?? 0);
@@ -29,10 +30,9 @@ export default function CountryCard({ name, images, startIndex }: IpropsForCount
         w-[260px]
       "
     >
-      {/* IMAGE */}
       <motion.img
         key={index}
-        src={import.meta.env.VITE_APP_DOMAIN + images[index]}
+        src={getImageSrc(images[index], "/jpg1.jpg")}
         alt={name}
         initial={{ opacity: 0, scale: 1.05 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -44,7 +44,7 @@ export default function CountryCard({ name, images, startIndex }: IpropsForCount
         "
       />
 
-      {/* GLASS LIGHT SHINE ON HOVER */}
+    
       <div
         className="
           absolute inset-0 opacity-0 
@@ -54,7 +54,7 @@ export default function CountryCard({ name, images, startIndex }: IpropsForCount
         "
       />
 
-      {/* BOTTOM DARK FADE */}
+      
       <div
         className="
           absolute inset-0
@@ -64,7 +64,6 @@ export default function CountryCard({ name, images, startIndex }: IpropsForCount
         "
       />
 
-      {/* NAME */}
       <div className="absolute bottom-4 left-4 z-10">
         <h3
           className="
@@ -78,7 +77,6 @@ export default function CountryCard({ name, images, startIndex }: IpropsForCount
         </h3>
       </div>
 
-      {/* BORDER GLOW ON HOVER */}
       <div
         className="
           absolute inset-0 rounded-3xl pointer-events-none

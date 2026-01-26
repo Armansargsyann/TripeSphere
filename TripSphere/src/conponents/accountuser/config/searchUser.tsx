@@ -8,9 +8,9 @@ import { debounce } from "../../../config/debauns";
 
 export default function SearchUser() {
   const dispatch = useAppDispatch();
-  const  searchResults = useAppSelector((s) => s.user.searchResults);
-   const { error} = useAppSelector((s) => s.user);
-    const { loading} = useAppSelector((s) => s.user);
+  const  searchResults = useAppSelector((s) => s.userS.usersFound );
+   const { error} = useAppSelector((s) => s.userS);
+    const { loading} = useAppSelector((s) => s.userS);
   const [query, setQuery] = useState("");
 
   

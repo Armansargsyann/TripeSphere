@@ -6,7 +6,7 @@ export interface ILoginResponse {
   username: string;
   email: string;
   password: string;
-  token: string;
+  payload: string;
   message?: string;
   
 }

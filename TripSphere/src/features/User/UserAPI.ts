@@ -12,23 +12,29 @@ import type {
 } from "../../types/user";
 import type { AxiosError } from "axios";
 
-export const loginUser = createAsyncThunk<SignIn, IUserr>(
-  "user/login",
-  async (data) => {
+export const loginUser = createAsyncThunk<
+  SignIn,
+  IUserr,
+  { rejectValue: string }
+>("user/login", async (data, { rejectWithValue }) => {
+  try {
     const res = await Axios.post<ILoginResponse>("/auth/login", data);
-localStorage.setItem("Authorization", res.data?.payload);
-console.log(res.data)
-    if (!res.data.token) {
-      throw new Error(res.data.message || "Token is missing");
-    }
+
+    localStorage.setItem("Authorization", res.data.payload);
 
     return {
       username: res.data.username,
-      token: res.data.token,
+      token: res.data.payload,
       message: res.data.message,
     };
+  } catch (err) {
+    const error = err as AxiosError<{ message?: string }>;
+
+    return rejectWithValue(
+      error.response?.data?.message || "Login failed. Please try again."
+    );
   }
-);
+});
 
 export const registerUser = createAsyncThunk<
   string,
@@ -61,21 +67,47 @@ export const adminKeyCheck = createAsyncThunk<string, FormValues>(
   }
 );
 
-export const forgotPassword = createAsyncThunk<string, { username: string }>(
-  "user/forgotPassword",
-  async (data: { username: string }) => {
-    try {
-      const response = await Axios.post<ApiResponse<string>>(
-        "/auth/forgot/password",
-        data
-      );
-      return response.data.message;
-    } catch (error) {
-      console.error("Forgot password error:", error);
-      throw new Error("Failed to send password reset email. Please try again.");
-    }
+export const forgotPassword = createAsyncThunk<
+  string,
+  { email: string },
+  { rejectValue: string }
+>("user/forgotPassword", async (data, { rejectWithValue }) => {
+  try {
+    const response = await Axios.post<ApiResponse<string>>(
+      "/auth/forgot-password",
+      data
+    );
+    return response.data.message;
+  } catch (error) {
+    const err = error as AxiosError<{ message?: string; error?: { message?: string } }>;
+    return rejectWithValue(
+      err.response?.data?.error?.message ||
+        err.response?.data?.message ||
+        "Failed to send password reset email. Please try again."
+    );
   }
-);
+});
+
+export const resetPassword = createAsyncThunk<
+  string,
+  { token: string; newPassword: string },
+  { rejectValue: string }
+>("user/resetPassword", async (data, { rejectWithValue }) => {
+  try {
+    const response = await Axios.post<ApiResponse<string>>(
+      "/auth/reset-password",
+      data
+    );
+    return response.data.message;
+  } catch (error) {
+    const err = error as AxiosError<{ message?: string; error?: { message?: string } }>;
+    return rejectWithValue(
+      err.response?.data?.error?.message ||
+        err.response?.data?.message ||
+        "Failed to reset password. Please try again."
+    );
+  }
+});
 
 export const getUser = createAsyncThunk<IUser, void>(
   "user/getUser",
@@ -148,6 +180,19 @@ return res.data.payload
 }
 )
 
-
-
+export const updateProfilePhoto = createAsyncThunk<void, FormData>(
+  "user/updateProfilePhoto",
+  async (data: FormData) => {
+    const res = await Axios.patch<ApiResponse<void>>(
+      "/account/avatar",
+      data,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+    console.log(res.data);
+  }
+);
 

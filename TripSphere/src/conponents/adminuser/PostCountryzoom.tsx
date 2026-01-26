@@ -2,8 +2,9 @@ import { useSelector } from "react-redux";
 import type { ICountry } from "../../types/countries&citys";
 import type { RootState } from "../../app/store";
 import { useAppDispatch } from "../../app/hooks";
-import { deleteCountry } from "../../features/User/Adminconfig/AdminconfigApi";
+import { deleteCountry } from "../../features/Adminconfig/AdminconfigApi";
 import { useState } from "react";
+import getImageSrc from "../../utils/getImageSrc";
 
 const PencilIcon = () => (
   <svg
@@ -65,7 +66,7 @@ const [isDeleting, setIsDeleting] = useState(false);
       });
   };
 
-  const userRole = useSelector((state: RootState) => state.user.user?.role);
+  const userRole = useSelector((state: RootState) => state.userS.user?.role);
 
   return (
     <div>
@@ -76,16 +77,14 @@ const [isDeleting, setIsDeleting] = useState(false);
 
       {country.images && country.images.length > 0 ? (
         <img
-          src={import.meta.env.VITE_APP_DOMAIN + country.images[0]}
+          src={getImageSrc(country.images[0], "/jpg1.jpg")}
           alt={country.name}
           className="w-full h-auto max-h-64 object-cover mt-4 rounded-lg"
           loading="lazy"
         />
       ) : (
         <img
-          src={`https://placehold.co/600x400/gray/white?text=${encodeURIComponent(
-            country.name
-          )}`}
+          src={getImageSrc(undefined, "/jpg1.jpg")}
           alt={country.name}
           className="w-full h-auto max-h-64 object-cover mt-4 rounded-lg"
         />

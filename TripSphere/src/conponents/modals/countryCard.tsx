@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import {  useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { ICountry } from "../../types/countries&citys";
+import getImageSrc from "../../utils/getImageSrc";
 
 export const CountryCard = ({
   country,
@@ -9,10 +10,9 @@ export const CountryCard = ({
   country: ICountry;
   onCardClick: (country: ICountry) => void;
 }) => {
-  const baseURL = import.meta.env.VITE_APP_DOMAIN;
   const images = country.images?.length
-    ? country.images.map((img) => baseURL + img)
-    : [`https://placehold.co/600x400/1a1a1a/FFFFFF?text=${country.name}`];
+    ? country.images.map((img) => getImageSrc(img, "/jpg1.jpg"))
+    : [getImageSrc(undefined, "/jpg1.jpg")];
 
   const [index, setIndex] = useState(0);
   const intervalRef = useRef<number | null>(null);
